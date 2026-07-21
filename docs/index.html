@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+  <meta name="description" content="Small-batch botanical jewelry shaped by hand and inspired by the wild.">
+  <title>Mora Botanica — Botanical Jewelry</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <div class="announcement">Complimentary shipping on orders over $150</div>
+    <header class="site-header">
+      <button class="menu-button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+      <a class="wordmark" href="#top" aria-label="Mora Botanica home">MORA<br><i>botanica</i></a>
+      <nav class="nav" aria-label="Main navigation"><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#journal">Journal</a></nav>
+      <div class="header-actions"><button aria-label="Search">⌕</button><button aria-label="Shopping bag">Bag <span>0</span></button></div>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Jewels grown slowly</p>
+        <h1>Wear a little<br><em>wildness.</em></h1>
+        <p class="intro">Botanical jewelry shaped by hand, where translucent petals, found flowers and imperfect forms become keepsakes.</p>
+        <a class="button" href="#shop">Explore the collection <span>↗</span></a>
+        <p class="small-note">Made by hand · Small batch · One of a kind</p>
+      </div>
+      <div class="hero-image-wrap">
+        <img src="assets/hero-necklace.jpg" alt="White flower pendant with green beads worn at the neck">
+        <span class="image-tag">No. 01 / Flor de Luz</span>
+        <div class="sun-seal" aria-hidden="true">✦<br><small>born of earth</small></div>
+      </div>
+    </section>
+
+    <section class="marquee" aria-label="Brand values"><span>BOTANICAL FORMS</span><i>✿</i><span>MADE BY HAND</span><i>✿</i><span>NATURALLY UNIQUE</span><i>✿</i><span>BOTANICAL FORMS</span></section>
+
+    <section class="collection" id="shop">
+      <div class="section-heading"><p class="eyebrow">The latest harvest</p><h2>Objects from<br>the garden</h2><a href="#shop">View all pieces <span>→</span></a></div>
+      <div class="product-grid">
+        <article class="product-card product-1">
+          <a href="#shop" class="product-image"><img src="assets/flower-earrings.jpg" alt="Lumi Petal Drops"><span class="quick-add">Quick add +</span><span class="new-badge">New</span></a>
+          <div class="product-info"><div><h3>Lumi Petal Drops</h3><p>Hand-formed resin petals</p></div><span>$128</span></div>
+        </article>
+        <article class="product-card product-2">
+          <a href="#shop" class="product-image"><img src="assets/pressed-ring.jpg" alt="Wildflower Signet"><span class="quick-add">Quick add +</span></a>
+          <div class="product-info"><div><h3>Wildflower Signet</h3><p>Pressed florals in clear resin</p></div><span>$86</span></div>
+        </article>
+        <article class="product-card product-3">
+          <a href="#shop" class="product-image"><img src="assets/glass-rings.jpg" alt="Pond Glass Ring"><span class="quick-add">Quick add +</span></a>
+          <div class="product-info"><div><h3>Pond Glass Ring</h3><p>Frosted glass — made to order</p></div><span>$74</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-image"><img src="assets/botanical-collection.jpg" alt="A collection of colorful pressed flower earrings"><span>Each flower keeps its own memory.</span></div>
+      <div class="story-copy"><p class="eyebrow">Our philosophy</p><h2>Nothing in nature<br>is ever identical.</h2><p>We preserve real botanicals and shape every detail by hand. Tiny variations in color, form and texture are not flaws — they are the quiet signature of the piece made just for you.</p><a class="text-link" href="#story">Step inside our studio <span>↗</span></a><div class="signature">mora</div></div>
+    </section>
+
+    <section class="journal" id="journal"><p class="eyebrow">Field notes · 02</p><blockquote>“A flower doesn’t think of competing with the flower next to it. It just blooms.”</blockquote><p class="credit">— Zen Shin</p></section>
+
+    <section class="newsletter">
+      <div><p class="eyebrow">Letters from the garden</p><h2>Stay close to<br>what’s blooming.</h2></div>
+      <form><label for="email">Email address</label><div><input id="email" type="email" placeholder="you@example.com" required><button aria-label="Subscribe">→</button></div><p class="form-message" role="status"></p></form>
+    </section>
+
+    <footer>
+      <div class="footer-mark">MORA <i>botanica</i></div>
+      <div class="footer-links"><div><p>Explore</p><a href="#shop">Shop all</a><a href="#story">Our story</a><a href="#journal">Journal</a></div><div><p>Help</p><a href="#top">Shipping</a><a href="#top">Care guide</a><a href="#top">Contact</a></div><div><p>Follow</p><a href="#top">Instagram</a><a href="#top">Pinterest</a><a href="#top">TikTok</a></div></div>
+      <div class="footer-bottom"><span>© 2026 Mora Botanica</span><span>Born slowly, worn dearly.</span><a href="#top">Back to top ↑</a></div>
+    </footer>
+  </main>
+  <script>
+    const menuButton = document.querySelector('.menu-button');
+    const nav = document.querySelector('.nav');
+    menuButton.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', () => { nav.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false'); });
+    document.querySelector('.newsletter form').addEventListener('submit', event => {
+      event.preventDefault();
+      event.currentTarget.reset();
+      event.currentTarget.querySelector('.form-message').textContent = 'Welcome to the garden — your note is on its way.';
+    });
+  </script>
+</body>
+</html>
